@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - My Record</title>
+</head>
+
+<body>
+    <h1>My Member Record</h1>
+    <nav>
+        <a href="/me/edit">Edit My Record</a> |
+        {{if eq .Role "admin"}}<a href="/admin/members">Admin Panel</a> |{{end}}
+        <form method="POST" action="/logout" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+    <hr>
+    <table>
+        <tr>
+            <th>Full Name</th>
+            <td>{{.Member.FullName}}</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>{{.Member.Email}}</td>
+        </tr>
+        <tr>
+            <th>Phone</th>
+            <td>{{.Member.Phone}}</td>
+        </tr>
+        <tr>
+            <th>Date of Birth</th>
+            <td>{{.Member.DOB}}</td>
+        </tr>
+        <tr>
+            <th>Membership Type</th>
+            <td>{{.Member.MembershipType}}</td>
+        </tr>
+        <tr>
+            <th>Membership Expires</th>
+            <td>{{.Member.MembershipExpiresAt}}</td>
+        </tr>
+        <tr>
+            <th>Emergency Contact</th>
+            <td>{{.Member.EmergencyContact}}</td>
+        </tr>
+        <tr>
+            <th>Medical Notes</th>
+            <td>{{.Member.MedicalNotes}}</td>
+        </tr>
+        <tr>
+            <th>Last Updated</th>
+            <td>{{.Member.LastUpdatedAt}}</td>
+        </tr>
+    </table>
+</body>
+
+</html>

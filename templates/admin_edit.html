@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Admin: Edit Member</title>
+</head>
+
+<body>
+    <h1>Admin — Edit Member #{{.Member.ID}}</h1>
+    <nav>
+        <a href="/admin/members">Back to Members</a>
+    </nav>
+    <hr>
+    {{if .Error}}
+    <p style="color:red;">{{.Error}}</p>
+    {{end}}
+    <form method="POST" action="/admin/members/{{.Member.ID}}/edit">
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <div>
+            <label for="full_name">Full Name:</label><br>
+            <input type="text" id="full_name" name="full_name" value="{{.Member.FullName}}" required maxlength="200">
+        </div>
+        <div>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" value="{{.Member.Email}}" required maxlength="254">
+        </div>
+        <div>
+            <label for="phone">Phone:</label><br>
+            <input type="text" id="phone" name="phone" value="{{.Member.Phone}}" maxlength="30">
+        </div>
+        <div>
+            <label for="dob">Date of Birth (YYYY-MM-DD):</label><br>
+            <input type="date" id="dob" name="dob" value="{{.Member.DOB}}">
+        </div>
+        <div>
+            <label for="membership_type">Membership Type:</label><br>
+            <select id="membership_type" name="membership_type">
+                <option value="">— Select —</option>
+                <option value="basic" {{if eq .Member.MembershipType "basic" }}selected{{end}}>Basic</option>
+                <option value="standard" {{if eq .Member.MembershipType "standard" }}selected{{end}}>Standard</option>
+                <option value="premium" {{if eq .Member.MembershipType "premium" }}selected{{end}}>Premium</option>
+                <option value="student" {{if eq .Member.MembershipType "student" }}selected{{end}}>Student</option>
+                <option value="senior" {{if eq .Member.MembershipType "senior" }}selected{{end}}>Senior</option>
+            </select>
+        </div>
+        <div>
+            <label for="membership_expires_at">Membership Expires (YYYY-MM-DD):</label><br>
+            <input type="date" id="membership_expires_at" name="membership_expires_at"
+                value="{{.Member.MembershipExpiresAt}}">
+        </div>
+        <div>
+            <label for="emergency_contact">Emergency Contact:</label><br>
+            <input type="text" id="emergency_contact" name="emergency_contact" value="{{.Member.EmergencyContact}}"
+                maxlength="200">
+        </div>
+        <div>
+            <label for="medical_notes">Medical Notes:</label><br>
+            <textarea id="medical_notes" name="medical_notes" maxlength="2000" rows="4"
+                cols="50">{{.Member.MedicalNotes}}</textarea>
+        </div>
+        <br>
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+
+</html>

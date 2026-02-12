@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Admin: Members</title>
+</head>
+
+<body>
+    <h1>Admin — All Members</h1>
+    <nav>
+        <a href="/me">My Record</a> |
+        <form method="POST" action="/logout" style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+    <hr>
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Membership Type</th>
+                <th>Expires</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Members}}
+            <tr>
+                <td>{{.ID}}</td>
+                <td>{{.FullName}}</td>
+                <td>{{.Email}}</td>
+                <td>{{.MembershipType}}</td>
+                <td>{{.MembershipExpiresAt}}</td>
+                <td><a href="/admin/members/{{.ID}}/edit">Edit</a></td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</body>
+
+</html>

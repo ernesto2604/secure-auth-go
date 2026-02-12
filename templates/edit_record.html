@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS - Edit My Record</title>
+</head>
+
+<body>
+    <h1>Edit My Record</h1>
+    <nav>
+        <a href="/me">Back to My Record</a>
+    </nav>
+    <hr>
+    {{if .Error}}
+    <p style="color:red;">{{.Error}}</p>
+    {{end}}
+    <p><em>You may edit your phone, email, and emergency contact only.</em></p>
+    <form method="POST" action="/me/edit">
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <div>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" value="{{.Member.Email}}" required maxlength="254">
+        </div>
+        <div>
+            <label for="phone">Phone:</label><br>
+            <input type="text" id="phone" name="phone" value="{{.Member.Phone}}" maxlength="30">
+        </div>
+        <div>
+            <label for="emergency_contact">Emergency Contact:</label><br>
+            <input type="text" id="emergency_contact" name="emergency_contact" value="{{.Member.EmergencyContact}}"
+                maxlength="200">
+        </div>
+        <br>
+        <button type="submit">Save Changes</button>
+    </form>
+</body>
+
+</html>
